@@ -52,33 +52,55 @@ a{color:inherit}
 
 main{position:relative;z-index:2}
 
-/* printed "ticket" panels */
-.ticket{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:4px}
+/* ---------- ferry ticket (hero + sign-up) ---------- */
+.ferryWrap{width:min(740px,100%);filter:drop-shadow(8px 8px 0 var(--coral))}
+.ferry{--stub:190px;--n:14px;--stubH:92px;--bandH:62px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);background:var(--paper);color:var(--ink);text-align:left;border-radius:6px;
+  /* punched notches where the stub perforation meets the top and bottom edges */
+  -webkit-mask:radial-gradient(circle at calc(100% - var(--stub)) 0,transparent var(--n),#000 calc(var(--n) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--stub)) 100%,transparent var(--n),#000 calc(var(--n) + .5px)) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at calc(100% - var(--stub)) 0,transparent var(--n),#000 calc(var(--n) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--stub)) 100%,transparent var(--n),#000 calc(var(--n) + .5px)) bottom/100% 51% no-repeat}
+.fMain{padding:22px 28px 18px;min-width:0}
+.fTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:1.2vh}
+.fHead{font:700 12px/1.3 var(--body);letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.fNo{font:600 14px/1 var(--disp);letter-spacing:.06em;color:var(--blue);white-space:nowrap}
+.fFields{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:10px;margin-top:1.6vh}
+.fFields dt{font:700 12px/1.15 var(--body);color:var(--ink);letter-spacing:.06em;align-self:end;padding-bottom:4px}
+.fFields dt span,.fFields dt small,.fLbl span,.fLbl small{display:block}
+.fFields dt small,.fLbl small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;opacity:.8}
+.fFields dd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;border-bottom:2px dotted rgba(34,48,94,.45);padding:0 4px 4px;font:800 clamp(16px,2.1vh,20px)/1.15 var(--disp);color:var(--ink)}
+.fSub{font:600 12px/1.2 var(--body);color:#4a5580}
+.stamp{display:inline-block;color:var(--red);transform:rotate(-4deg);border:2px solid currentColor;border-radius:4px;padding:2px 8px;opacity:.88;letter-spacing:.04em}
+.fStub{border-left:2px dashed rgba(34,48,94,.45);padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.fLbl{font:700 12px/1.15 var(--body);color:var(--ink);letter-spacing:.06em}
+.fStub img{width:auto;height:min(12vh,104px);max-width:100%;object-fit:contain}
+.fBand{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 28px 12px;color:var(--paper);
+  background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(251,242,226,.55) 3px 4.5px) top/100% 15px no-repeat,var(--blue)}
+.route b{display:block;font:700 clamp(15px,2vh,19px)/1.15 var(--body);letter-spacing:.08em}
+.route i{display:block;font:600 clamp(13px,1.7vh,16px)/1.2 var(--disp);font-style:normal;letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin-top:2px}
+.fBoat{width:96px;height:auto;flex:none;fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- hero ---------- */
-#hero{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-rows:1fr auto auto;justify-items:center;align-items:end;padding:3vh 5vw 2vh;text-align:center}
-.cakeWrap{position:relative;width:min(80vw,34vh,400px);margin-top:14vh;animation:rise 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:end;padding:3vh 5vw 2vh;text-align:center}
+.cakeWrap{position:relative;width:min(80vw,32vh,400px);margin-top:12vh;animation:rise 1.1s cubic-bezier(.2,.9,.3,1.2) both}
 .cakeWrap svg{width:100%;height:auto;display:block;filter:drop-shadow(10px 10px 0 rgba(34,48,94,.22))}
 .topper{position:absolute;z-index:2;left:50%;bottom:74%;width:96%;transform:translateX(-50%) rotate(-3deg);animation:drop 1.2s .5s cubic-bezier(.3,1.5,.5,1) both}
-.topper img{width:100%;filter:drop-shadow(6px 6px 0 rgba(34,48,94,.25));animation:bob 4s 2s ease-in-out infinite alternate}
+.topper .tag{position:relative;animation:bob 4s 2s ease-in-out infinite alternate}
+.topper img{width:100%;filter:drop-shadow(6px 6px 0 rgba(34,48,94,.25))}
+/* shimmer: a white silhouette of the logo, revealed through a sweeping diagonal band */
+.topper img.sheen{position:absolute;inset:0;filter:brightness(0) invert(1);opacity:.8;pointer-events:none;
+  -webkit-mask-image:linear-gradient(110deg,transparent 38%,#000 47%,#000 53%,transparent 62%);mask-image:linear-gradient(110deg,transparent 38%,#000 47%,#000 53%,transparent 62%);
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:sheen 3.6s 1.8s ease-in-out infinite both}
+@keyframes sheen{0%{-webkit-mask-position:100% 0;mask-position:100% 0}55%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-80px) rotate(-12deg)}to{opacity:1;transform:translateX(-50%) rotate(-3deg)}}
 @keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-6px) rotate(1.5deg)}}
 
-.heroText{margin-top:2.2vh;padding:1.6vh 28px 1.8vh;box-shadow:7px 7px 0 var(--coral);animation:fadeUp .9s 1s both}
-.heroText .pill{display:inline-block;font:700 clamp(11px,1.5vh,13px)/1 var(--body);letter-spacing:.12em;background:var(--blue);color:var(--paper);border-radius:99px;padding:.6em 1.2em;margin-bottom:1.2vh}
-.heroText h1{font:800 clamp(26px,5vh,52px)/1.1 var(--disp);color:var(--red)}
-.heroText h1 .en{color:var(--blue)}
-.heroMeta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1.4vh}
-.chip{font:700 clamp(12px,1.6vh,15px)/1 var(--body);color:var(--ink);padding:.3em .6em;white-space:nowrap}
-.chip b{color:var(--red);font-weight:800}
-.organiser{display:flex;flex-direction:column;align-items:center;gap:.6vh;margin-top:2.4vh;margin-bottom:4.5vh;animation:fadeUp .9s 1.3s both}
-.organiser span{font:700 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
-.organiser img{height:min(12vh,120px);width:auto;filter:drop-shadow(5px 5px 0 rgba(34,48,94,.22))}
 /* scroll cue: full-width row so text + arrow share one centre line */
 .scrollCue{position:absolute;left:0;right:0;bottom:1.2vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;font:700 11px/1.3 var(--body);color:var(--ink);letter-spacing:.14em;animation:fadeUp .9s 1.8s both;pointer-events:none}
 .scrollCue span{display:block;padding-left:.14em} /* balances trailing letter-spacing */
 .scrollCue i{display:block;width:14px;height:14px;margin:0 auto;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);animation:nudge 1.4s ease-in-out infinite}
+.heroTicket{margin-bottom:6vh;animation:fadeUp .9s 1s both}
+.heroTicket h1{font:800 clamp(24px,4.4vh,46px)/1.1 var(--disp);color:var(--red)}
+.heroTicket h1 .en{color:var(--blue)}
 @keyframes nudge{0%,100%{translate:0 -4px}50%{translate:0 4px}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
@@ -88,21 +110,21 @@ main{position:relative;z-index:2}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 /* batik layer */
 .batikLayer{position:absolute;inset:0;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;align-content:center;gap:3vh 4vw;padding:4vh 5vw}
-.batikHead{grid-column:1/-1;justify-self:center;text-align:center;padding:1.2vh 26px 1.4vh;box-shadow:7px 7px 0 var(--blue)}
-.batikHead h2{font:800 clamp(24px,4.2vh,44px)/1.1 var(--disp);color:var(--red)}
-.batikHead h2 .en{color:var(--blue)}
-.batikHead p{font:600 clamp(12px,1.6vh,15px)/1.45 var(--body);color:#4a5580;margin-top:.6vh}
+.batikHead{grid-column:1/-1;justify-self:center;text-align:center}
+.batikHead h2{font:800 clamp(24px,4.2vh,44px)/1.1 var(--disp);color:var(--paper);text-shadow:3px 3px 0 var(--ink)}
+.batikHead h2 .en{color:var(--ink);text-shadow:none}
+.batikHead p{font:700 clamp(12px,1.6vh,15px)/1.45 var(--body);color:var(--ink);margin-top:.6vh}
 .batikHead p span{display:block}
 .batikBox{width:min(62vh,52vw,560px);aspect-ratio:1;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 0 0 2px var(--ink),14px 14px 0 2px var(--coral)}
 .batikBox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .batikBox #bkFill{transform:translate(.45%,.35%)} /* slight riso mis-registration */
-.palette{align-self:center;width:150px;padding:22px 18px 18px;background:var(--paper);border:2px solid var(--ink);border-radius:60% 40% 55% 45%/45% 55% 45% 55%;box-shadow:8px 8px 0 var(--sage);display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-items:center;position:relative}
+.palette{align-self:center;padding:18px;background:var(--paper);border:2px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--sage);display:grid;grid-template-columns:repeat(2,42px);gap:16px;justify-content:center;justify-items:center}
 .sw{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;width:42px;height:42px;border-radius:48% 52% 45% 55%;background:var(--c);box-shadow:inset -4px -5px 0 rgba(0,0,0,.13),0 0 0 2px var(--ink);transition:transform .25s,box-shadow .25s;position:relative}
-.sw:hover{transform:scale(1.14) rotate(-4deg)}
+.sw:hover{transform:scale(1.08)}
 .sw:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.sw.on{transform:scale(1.28) rotate(-8deg);box-shadow:inset -4px -5px 0 rgba(0,0,0,.13),0 0 0 2px var(--ink),0 0 0 5px var(--paper),0 0 0 7px var(--ink)}
+.sw.on{transform:scale(1.1);box-shadow:inset -4px -5px 0 rgba(0,0,0,.13),0 0 0 2px var(--ink),0 0 0 4px var(--paper),0 0 0 6px var(--ink)}
 .sw.done::after{content:"";position:absolute;left:15px;top:9px;width:9px;height:17px;border-right:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(45deg)}
-.palCap{grid-column:1/-1;font:700 10.5px/1.35 var(--body);letter-spacing:.04em;color:var(--ink);text-align:center;margin-top:2px}
+.palCap{grid-column:1/-1;font:700 10.5px/1.35 var(--body);letter-spacing:.04em;color:var(--ink);text-align:center}
 
 /* dining layer */
 .dining{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);background-color:var(--wine);
@@ -147,8 +169,7 @@ main{position:relative;z-index:2}
 /* detail panel */
 .panel{position:absolute;right:4vw;top:50%;width:min(34vw,440px);transform:translateY(-42%);background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:26px 26px 22px;box-shadow:12px 12px 0 var(--mustard);opacity:0;pointer-events:none;color:var(--ink)}
 .panel.live{pointer-events:auto}
-.panel .step{font:700 12px/1 var(--body);letter-spacing:.2em;color:var(--red)}
-.panel h3{font:800 clamp(24px,3.4vh,36px)/1.12 var(--disp);margin-top:12px;color:var(--red)}
+.panel h3{font:800 clamp(24px,3.4vh,36px)/1.12 var(--disp);color:var(--red)}
 .panel h4{font:600 clamp(15px,2vh,19px)/1.2 var(--disp);color:var(--blue);margin-top:4px}
 .panel p{font-size:clamp(14px,1.8vh,16px);line-height:1.6;margin-top:12px}
 .panel p.en{color:#4a5580;margin-top:6px}
@@ -163,51 +184,52 @@ main{position:relative;z-index:2}
 
 /* ---------- CTA ---------- */
 #signup{position:relative;min-height:100vh;display:grid;place-items:center;padding:12vh 6vw}
-.ctaCard{position:relative;width:min(640px,100%);text-align:center;padding:30px 34px 34px;border-radius:6px;box-shadow:14px 14px 0 var(--blue)}
-.ctaLogos{display:flex;align-items:center;justify-content:center;gap:18px}
-.ctaLogos img{height:110px;width:auto;max-width:42%;object-fit:contain;filter:drop-shadow(4px 4px 0 rgba(34,48,94,.18))}
-.ctaLogos .x{font:800 28px/1 var(--disp);color:var(--ink)}
-.ctaCard h2{font:800 clamp(30px,5vw,46px)/1.1 var(--disp);margin-top:18px;color:var(--red)}
+.ctaWrap{width:min(860px,100%);filter:drop-shadow(12px 12px 0 var(--blue))}
+.ctaCard h2{font:800 clamp(28px,4.4vw,44px)/1.1 var(--disp);color:var(--red)}
 .ctaCard h2 .en{color:var(--blue)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
-.facts div{background:var(--paper2);border-radius:4px;padding:14px 8px}
-.facts b{display:block;font:800 22px/1.1 var(--disp);color:var(--red)}
-.facts span{display:block;font:600 12.5px/1.35 var(--body);color:#4a5580;margin-top:5px}
+.ctaCard .fFields{margin:2.4vh 0 3.2vh}
+.ctaStub .x{font:800 22px/1 var(--disp);color:var(--ink)}
+.ctaStub img{height:min(11vh,96px)}
 .go{display:inline-flex;align-items:center;gap:12px;background:var(--coral);color:var(--paper);text-decoration:none;font:800 clamp(19px,2.6vw,24px)/1 var(--disp);padding:20px 34px;border:2px solid var(--ink);border-radius:99px;box-shadow:0 8px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .go:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--ink)}
 .go:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
 .go small{font:700 .62em/1 var(--body);opacity:.95}
 .go .arr{display:inline-block;transition:transform .2s}.go:hover .arr{transform:translateX(5px)}
-.note{font-size:13px;line-height:1.55;color:#4a5580;margin-top:24px}
+.note{font-size:13px;line-height:1.55;color:#4a5580;margin-top:22px}
 footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var(--body);color:var(--ink);letter-spacing:.06em}
 
 /* ---------- responsive ---------- */
 @media (max-width:820px), (max-aspect-ratio:1/1){
   .batikLayer{grid-template-columns:1fr;justify-items:center;gap:2.4vh}
   .batikBox{width:min(84vw,44vh)}
-  .palette{width:auto;grid-template-columns:repeat(6,auto);border-radius:40px;padding:12px 20px 10px;gap:10px}
+  .palette{grid-template-columns:repeat(6,32px);gap:12px;padding:14px;border-radius:22px}
   .sw{width:32px;height:32px}.sw.done::after{left:11px;top:5px;width:7px;height:14px;border-width:3px}
   .tableArea{right:0;top:12vh;bottom:44vh}
   .panel{left:4vw;right:4vw;width:auto;top:auto;bottom:3vh;transform:none;padding:18px 20px 16px;box-shadow:8px 8px 0 var(--mustard)}
-  .panel h3{margin-top:8px}
   .panel p{margin-top:8px;line-height:1.5}
   .panelNav{margin-top:10px}
   .hint{display:none}
   .diningHead{top:4vh}
   .palm{height:min(70vh,640px)}
   .palm.left{left:-22vw}.palm.right{right:-22vw}
-  .ctaLogos img{height:76px}.ctaLogos{gap:10px}
-  .ctaCard{padding:36px 20px 26px;box-shadow:9px 9px 0 var(--blue)}
-  .facts{grid-template-columns:1fr;gap:8px;margin:20px 0}
-  .facts div{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:10px}
-  .facts span br{display:none}
-  .facts b{font-size:18px}.facts span{margin-top:0}
+  .ferry{grid-template-columns:1fr;
+    -webkit-mask:radial-gradient(circle at 0 calc(100% - var(--stubH) - var(--bandH)),transparent var(--n),#000 calc(var(--n) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--stubH) - var(--bandH)),transparent var(--n),#000 calc(var(--n) + .5px)) right/51% 100% no-repeat;
+            mask:radial-gradient(circle at 0 calc(100% - var(--stubH) - var(--bandH)),transparent var(--n),#000 calc(var(--n) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - var(--stubH) - var(--bandH)),transparent var(--n),#000 calc(var(--n) + .5px)) right/51% 100% no-repeat}
+  .fMain{padding:18px 20px 16px}
+  .fTop{flex-direction:column;gap:4px}
+  .fStub{height:var(--stubH);border-left:0;border-top:2px dashed rgba(34,48,94,.45);flex-direction:row;padding:10px 20px;gap:14px}
+  .fStub img{height:calc(var(--stubH) - 26px)}
+  .fBand{height:var(--bandH);padding:16px 20px 8px}
+  .fBoat{width:72px}
+  .heroTicket{margin-bottom:7vh}
+  .heroTicket h1{font-size:clamp(22px,6.4vw,30px)}
+  .ctaStub .fLbl{display:none}
+  .ctaWrap{filter:drop-shadow(8px 8px 0 var(--blue))}
   .diningHead h2{font-size:24px}.diningHead p{font-size:12px}
-  .heroText{padding:1.4vh 18px 1.6vh}
-  .heroText h1{font-size:clamp(24px,7vw,34px)}
 }
 @media (prefers-reduced-motion:reduce){
-  .cloud,.wave,.boat,.fronds,.topper img,.scrollCue i{animation:none!important}
+  .cloud,.wave,.boat,.fronds,.topper .tag,.scrollCue i{animation:none!important}
+  .topper img.sheen{display:none}
 }
 </style>
 </head>
@@ -289,7 +311,7 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
 <!-- ============ HERO ============ -->
 <section id="hero">
   <div class="cakeWrap">
-    <div class="topper"><img src="assets/haofm-9-logo.webp" alt="96.3好FM 9周年"></div>
+    <div class="topper"><div class="tag"><img src="assets/haofm-9-logo.webp" alt="96.3好FM 9周年 · 是喜欢你"><img class="sheen" src="assets/haofm-9-logo.webp" alt=""></div></div>
     <svg viewBox="0 0 400 300" aria-hidden="true">
       <g filter="url(#roughS)">
       <!-- plate -->
@@ -312,14 +334,19 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
       </g>
     </svg>
   </div>
-  <div class="heroText ticket">
-    <div class="pill">96.3好FM × 新雅旅游 SINGATOUR</div>
-    <h1 class="stack"><span class="zh">9周年 · 巴淡岛庆生之旅</span><span class="en">HaoFM 9th Anniversary Batam Trip</span></h1>
-    <div class="heroMeta"><span class="chip"><b>2天1夜</b> · 2D1N</span><span class="chip"><b>1月9日</b>出发 · Departs 9 Jan 2027</span></div>
-  </div>
-  <div class="organiser">
-    <span>主办 · Organised by</span>
-    <img src="assets/singatour-logo.webp" alt="新雅旅游 Singatour">
+  <div class="ferryWrap heroTicket">
+    <div class="ferry">
+      <div class="fMain">
+        <div class="fTop"><span class="fHead">96.3好FM × 新雅旅游 Singatour</span><span class="fNo">Nº 090127</span></div>
+        <h1 class="stack"><span class="zh">9周年 · 巴淡岛庆生之旅</span><span class="en">HaoFM 9th Anniversary Batam Trip</span></h1>
+        <dl class="fFields">
+          <dt><span>出发日期</span><small>Date</small></dt><dd><span class="stamp">9 JAN 2027</span><span class="fSub">1月9日 · 星期六 Sat</span></dd>
+          <dt><span>行程</span><small>Duration</small></dt><dd>2天1夜<span class="fSub">2 Days 1 Night</span></dd>
+        </dl>
+      </div>
+      <div class="fStub"><span class="fLbl"><span>主办</span><small>Organised by</small></span><img src="assets/singatour-logo.webp" alt="新雅旅游 Singatour"></div>
+      <div class="fBand"><span class="route"><b>新加坡 至 巴淡岛</b><i>Singapore to Batam</i></span><svg class="fBoat" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 28 H114 L103 38 H15Z"/><path d="M24 28 V18 H86 L98 28"/><path d="M40 18 V10 H72 V18"/><path d="M30 23h5 M41 23h5 M52 23h5 M63 23h5 M74 23h5"/><path d="M56 10 V3 M50 5 h12"/><path d="M2 42 q6 -4 12 0 t12 0 t12 0 M84 42 q6 -4 12 0 t12 0 t12 0"/></svg></div>
+    </div>
   </div>
   <div class="scrollCue"><span>往下滑 · SCROLL</span><i></i></div>
 </section>
@@ -328,7 +355,7 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
 <section id="journey" aria-label="巴淡岛行程亮点 Batam trip highlights">
   <div class="stage">
     <div class="batikLayer" id="batikLayer">
-      <div class="batikHead ticket">
+      <div class="batikHead">
         <h2 class="stack"><span class="zh">为巴淡岛上色</span><span class="en">Colour the Batik</span></h2>
         <p><span>继续往下滑，或点调色盘跳到下一个颜色</span><span>Keep scrolling to paint it in, or tap a colour to jump ahead</span></p>
       </div>
@@ -357,7 +384,6 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
       </div>
       <div class="hint">继续滑动，每张卡片会停一停 · Scroll — it pauses at every card</div>
       <aside class="panel" id="panel" aria-live="polite">
-        <div class="step" id="pStep">01 / 04</div>
         <h3 id="pZh"></h3>
         <h4 id="pEn"></h4>
         <p id="pDescZh"></p>
@@ -374,7 +400,7 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
       <div class="paperbg" id="flyerBg"></div>
       <div class="face" style="background:transparent;box-shadow:none;position:absolute;inset:0">
         <div class="art"><img class="batikImg" alt=""></div>
-        <div class="cap" id="flyerCap"><b>好FM 9周年</b><small>Batam · 2D1N · 9 Jan</small></div>
+        <div class="cap" id="flyerCap"><b>DIY峇迪彩绘</b><small>DIY Batik Colouring</small></div>
       </div>
     </div>
   </div>
@@ -382,16 +408,21 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
 
 <!-- ============ CTA ============ -->
 <section id="signup">
-  <div class="ctaCard ticket">
-    <div class="ctaLogos"><img src="assets/haofm-9-logo.webp" alt="96.3好FM 9周年"><span class="x">×</span><img src="assets/singatour-logo.webp" alt="新雅旅游 Singatour"></div>
-    <h2 class="stack"><span class="zh">一起去巴淡岛庆生吧！</span><span class="en">Celebrate 9 years of HaoFM with us in Batam</span></h2>
-    <div class="facts">
-      <div><b>2天1夜</b><span>2 Days 1 Night</span></div>
-      <div><b>1月9日</b><span>出发 · Departs <br>Sat, 9 Jan 2027</span></div>
-      <div><b>新雅旅游</b><span>主办 · Organised by Singatour</span></div>
+  <div class="ferryWrap ctaWrap">
+    <div class="ferry ctaCard">
+      <div class="fMain">
+        <div class="fTop"><span class="fHead">登船证 · Boarding Pass</span><span class="fNo">Nº 090127</span></div>
+        <h2 class="stack"><span class="zh">一起去巴淡岛庆生吧！</span><span class="en">Celebrate 9 years of HaoFM with us in Batam</span></h2>
+        <dl class="fFields">
+          <dt><span>出发日期</span><small>Date</small></dt><dd><span class="stamp">9 JAN 2027</span><span class="fSub">1月9日 · 星期六 Sat</span></dd>
+          <dt><span>行程</span><small>Duration</small></dt><dd>2天1夜<span class="fSub">2 Days 1 Night</span></dd>
+        </dl>
+        <a class="go" id="go" href="https://singatour.com/tour/96-3hao-fm-2d1n-batam/" target="_blank" rel="noopener">立即报名 <small>Sign Up Now</small> <span class="arr">→</span></a>
+        <p class="note">点击后将前往新雅旅游网站查看完整行程、价格及报名。<br>You'll continue on the Singatour website for the full itinerary, price and booking.</p>
+      </div>
+      <div class="fStub ctaStub"><img src="assets/haofm-9-logo.webp" alt="96.3好FM 9周年"><span class="x">×</span><span class="fLbl"><span>主办</span><small>Organised by</small></span><img src="assets/singatour-logo.webp" alt="新雅旅游 Singatour"></div>
+      <div class="fBand"><span class="route"><b>新加坡 至 巴淡岛</b><i>Singapore to Batam</i></span><svg class="fBoat" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 28 H114 L103 38 H15Z"/><path d="M24 28 V18 H86 L98 28"/><path d="M40 18 V10 H72 V18"/><path d="M30 23h5 M41 23h5 M52 23h5 M63 23h5 M74 23h5"/><path d="M56 10 V3 M50 5 h12"/><path d="M2 42 q6 -4 12 0 t12 0 t12 0 M84 42 q6 -4 12 0 t12 0 t12 0"/></svg></div>
     </div>
-    <a class="go" id="go" href="https://singatour.com/tour/96-3hao-fm-2d1n-batam/" target="_blank" rel="noopener">立即报名 <small>Sign Up Now</small> <span class="arr">→</span></a>
-    <p class="note">点击后将前往新雅旅游网站查看完整行程、价格及报名。<br>You'll continue on the Singatour website for the full itinerary, price and booking.</p>
   </div>
 </section>
 <footer>96.3好FM 9周年 × 新雅旅游 Singatour</footer>
@@ -510,10 +541,9 @@ const swEls=PAL.map(([c,n],g)=>{const b=document.createElement('button');b.type=
 
 /* ---------- cards ---------- */
 const CARDS=[
- {zh:'好FM 9周年 · 巴淡岛之旅',en:'HaoFM 9th Anniversary Batam Trip',cap:['好FM 9周年','Batam · 2D1N · 9 Jan'],
-  chips:['2天1夜 · 2D1N','1月9日出发 · Departs 9 Jan 2027','主办 · Singatour'],
-  dzh:'和好FM一起庆祝9周年！搭船跨海到巴淡岛，和其他听众一起度过轻松愉快的两天一夜。',
-  den:'Celebrate nine years of HaoFM! Hop across the sea to Batam for a relaxed two-day, one-night getaway with fellow listeners.'},
+ {zh:'DIY峇迪彩绘',en:'DIY Batik Colouring',cap:['DIY峇迪彩绘','DIY Batik Colouring'],
+  dzh:'亲手为峇迪图案填上颜色，就像你刚才涂的那一幅！',
+  den:'Try your hand at colouring a batik design — just like the one you just painted!'},
  {zh:'树顶咖啡馆',en:'Tree Top Cafe',cap:['树顶咖啡馆','Tree Top Cafe'],chips:['拍照打卡 · Photo spot'],
   dzh:'爬上树梢喝杯咖啡，被一片绿意包围，找个好角度拍照留念。',
   den:'Head up among the treetops for coffee surrounded by greenery — and plenty of photo spots.'},
@@ -560,7 +590,7 @@ for(let s=0;s<8;s++){
 const dots=$('#dots');CARDS.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`卡片 ${i+1}`);b.onclick=()=>goCard(i);dots.appendChild(b);});
 let shown=-1;
 function showCard(i){if(i===shown)return;shown=i;const d=CARDS[i];
-  $('#pStep').textContent=`0${i+1} / 04`;$('#pZh').textContent=d.zh;$('#pEn').textContent=d.en;
+  $('#pZh').textContent=d.zh;$('#pEn').textContent=d.en;
   $('#pDescZh').textContent=d.dzh;$('#pDescEn').textContent=d.den;
   [...dots.children].forEach((b,k)=>b.classList.toggle('on',k===i));
   $('#prev').disabled=i===0;$('#next').disabled=false;$('#next').textContent=i===3?'✓':'›';
