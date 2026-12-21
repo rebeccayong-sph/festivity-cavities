@@ -106,7 +106,7 @@ main{position:relative;z-index:2}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 
 /* ---------- journey (sticky) ---------- */
-#journey{position:relative;height:1500vh}
+#journey{position:relative;z-index:2;height:1690vh}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 /* batik layer */
 .batikLayer{position:absolute;inset:0;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;align-content:center;gap:3vh 4vw;padding:4vh 5vw}
@@ -127,12 +127,12 @@ main{position:relative;z-index:2}
 .palCap{grid-column:1/-1;font:700 10.5px/1.35 var(--body);letter-spacing:.04em;color:var(--ink);text-align:center}
 
 /* dining layer */
-.dining{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);background-color:var(--wine);
-  background-image:radial-gradient(circle at 7px 7px,rgba(242,179,61,.2) 2.2px,transparent 2.8px);background-size:20px 20px}
-.diningHead{position:absolute;top:6vh;left:0;right:0;text-align:center;color:var(--paper)}
+.dining{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);background-color:#d0e9e9;
+  background-image:radial-gradient(circle at 7px 7px,rgba(0,155,158,.16) 2.2px,transparent 2.8px);background-size:20px 20px}
+.diningHead{position:absolute;top:6vh;left:0;right:0;text-align:center;color:#111}
 .diningHead h2{font:800 clamp(24px,4vh,42px)/1.1 var(--disp)}
-.diningHead h2 .en{color:var(--mustard)}
-.diningHead p{font:600 clamp(12px,1.6vh,15px)/1.45 var(--body);opacity:.85;margin-top:.6vh}
+.diningHead h2 .en{color:#111}
+.diningHead p{font:600 clamp(12px,1.6vh,15px)/1.45 var(--body);margin-top:.6vh}
 .diningHead p span{display:block}
 .tableArea{position:absolute;left:0;right:38%;top:14vh;bottom:0;display:flex;align-items:center;justify-content:center}
 .s3d{width:800px;height:640px;flex:none;perspective:1500px;perspective-origin:50% 25%;transform:scale(var(--k,1));position:relative}
@@ -161,6 +161,8 @@ main{position:relative;z-index:2}
 .face .cap b{font:800 18px/1.05 var(--disp);color:var(--red)}
 .face .cap small{font:700 10px/1.15 var(--body);letter-spacing:.06em;color:var(--blue);margin-top:5px;text-transform:uppercase}
 .face.deco svg{position:absolute;inset:0;width:100%;height:100%}
+.face.tk{background:transparent;box-shadow:none;overflow:visible}
+.face.tk .stubCard{position:absolute;left:0;top:0;transform-origin:0 0}
 #flyer{position:fixed;left:0;top:0;width:160px;height:224px;transform-origin:0 0;z-index:5;display:none;border-radius:4px;will-change:transform}
 #flyer .paperbg{position:absolute;inset:0;background:var(--paper);border-radius:4px;box-shadow:0 0 0 1px rgba(34,48,94,.25),3px 3px 0 rgba(34,48,94,.3)}
 #flyer .paperbg::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,var(--paper) 50%,#e3cfa9 50%);border-radius:0 0 4px 0}
@@ -180,16 +182,38 @@ main{position:relative;z-index:2}
 .nbtn{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:transparent;font:700 18px/1 var(--body);cursor:pointer;color:var(--ink)}
 .nbtn:not(:disabled):hover{background:var(--mustard)}
 .nbtn:disabled{opacity:.25;cursor:default}
-.hint{position:absolute;left:0;right:38%;bottom:3vh;text-align:center;font:600 13px/1.3 var(--body);color:var(--paper);opacity:.8;letter-spacing:.06em}
 
 /* ---------- CTA ---------- */
-#signup{position:relative;min-height:100vh;display:grid;place-items:center;padding:12vh 6vw}
-.ctaWrap{width:min(860px,100%);filter:drop-shadow(12px 12px 0 var(--blue))}
+/* outro: the ticket card drops from the table into the sign-up section, then unfolds */
+#signup{position:relative;z-index:1;margin-top:-100vh;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5vh 5vw}
+#signup .ctaWrap{transform:scale(var(--fit,1));visibility:hidden}
+#outroCard{position:fixed;left:0;top:0;transform-origin:0 0;z-index:6;display:none;will-change:transform;filter:drop-shadow(var(--tkSh) var(--tkSh) 0 var(--blue))}
+#outroCard .stubCard{width:100%;height:100%}
+/* the right-hand stub on its own (table card, flying card, and the real one in the sign-up ticket) */
+.stubCard{--n:14px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:0 6px 6px 0;overflow:hidden;
+  -webkit-mask:radial-gradient(circle at 0 0,transparent var(--n),#000 calc(var(--n) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent var(--n),#000 calc(var(--n) + .5px)) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at 0 0,transparent var(--n),#000 calc(var(--n) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent var(--n),#000 calc(var(--n) + .5px)) bottom/100% 51% no-repeat}
+.stubCard .fStub{flex:1;min-height:0;height:auto;border-top:0;border-left:2px dashed rgba(34,48,94,.45);flex-direction:column;padding:18px 12px;gap:12px}
+.stubCard .fStub img{width:100%;height:auto;max-height:none}
+.stubCard .fBand{flex:none;justify-content:center;padding:18px 10px 6px}
+.stubCard .fBoat{width:min(96px,86%)}
+.ctaWrap{--tkSh:12px;width:min(860px,100%);filter:drop-shadow(var(--tkSh) var(--tkSh) 0 var(--blue))}
+:root{--tkSh:12px}
+/* sign-up ticket in two panels: the left one swings open on the perforation */
+.ferry.split{display:flex;background:transparent;perspective:1800px;--bandH:76px;
+  -webkit-mask:radial-gradient(circle at calc(100% - var(--stub)) 0,transparent var(--n),#000 calc(var(--n) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--stub)) 100%,transparent var(--n),#000 calc(var(--n) + .5px)) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at calc(100% - var(--stub)) 0,transparent var(--n),#000 calc(var(--n) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--stub)) 100%,transparent var(--n),#000 calc(var(--n) + .5px)) bottom/100% 51% no-repeat}
+.split .fL{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--paper);border-radius:6px 0 0 6px;overflow:hidden;transform-origin:100% 50%;transition:transform 1.1s cubic-bezier(.25,.8,.25,1)}
+.split .fL .fMain{flex:1}
+.split .fR{width:var(--stub);flex:none}
+.split .fBand,.stubCard .fBand{height:var(--bandH,76px)}
+.ctaWrap.folded .fL{transform:rotateY(-90deg)}
+.ctaHead{display:flex;align-items:center;gap:20px}
+.ctaHead h2{flex:1;min-width:0}
+.ctaLogo{flex:none;height:min(11vh,96px);width:auto}
 .ctaCard h2{font:800 clamp(28px,4.4vw,44px)/1.1 var(--disp);color:var(--red)}
 .ctaCard h2 .en{color:var(--blue)}
 .ctaCard .fFields{margin:2.4vh 0 3.2vh}
-.ctaStub .x{font:800 22px/1 var(--disp);color:var(--ink)}
-.ctaStub img{height:min(11vh,96px)}
 .go{display:inline-flex;align-items:center;gap:12px;background:var(--coral);color:var(--paper);text-decoration:none;font:800 clamp(19px,2.6vw,24px)/1 var(--disp);padding:20px 34px;border:2px solid var(--ink);border-radius:99px;box-shadow:0 8px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .go:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--ink)}
 .go:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
@@ -208,7 +232,6 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   .panel{left:4vw;right:4vw;width:auto;top:auto;bottom:3vh;transform:none;padding:18px 20px 16px;box-shadow:8px 8px 0 var(--mustard)}
   .panel p{margin-top:8px;line-height:1.5}
   .panelNav{margin-top:10px}
-  .hint{display:none}
   .diningHead{top:4vh}
   .palm{height:min(70vh,640px)}
   .palm.left{left:-22vw}.palm.right{right:-22vw}
@@ -223,11 +246,21 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   .fBoat{width:72px}
   .heroTicket{margin-bottom:7vh}
   .heroTicket h1{font-size:clamp(22px,6.4vw,30px)}
-  .ctaStub .fLbl{display:none}
-  .ctaWrap{filter:drop-shadow(8px 8px 0 var(--blue))}
+  .ctaWrap,:root{--tkSh:8px}
+  .ferry.split{--stub:104px;--n:11px;--bandH:60px}
+  .stubCard{--n:11px}
+  .split .fMain{padding:16px 16px 14px}
+  .split .fBand{padding:14px 16px 6px}
+  .stubCard .fStub{padding:14px 8px;gap:10px}
+  .stubCard .fLbl small{font-size:8px;letter-spacing:.06em}
+  .ctaHead{flex-direction:column;align-items:flex-start;gap:8px}.ctaLogo{order:-1;height:44px}
+  .ctaCard h2{font-size:21px}
+  .split .go{font-size:18px;padding:14px 18px;gap:8px;white-space:nowrap}
+  .split .go small{display:none}
   .diningHead h2{font-size:24px}.diningHead p{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
+  .split .fL{transition:none!important}
   .cloud,.wave,.boat,.fronds,.topper .tag,.scrollCue i{animation:none!important}
   .topper img.sheen{display:none}
 }
@@ -368,8 +401,8 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
 
     <div class="dining" id="dining">
       <div class="diningHead">
-        <h2 class="stack"><span class="zh">行程亮点</span><span class="en">Trip Highlights</span></h2>
-        <p><span>转一转餐桌转盘</span><span>Spin the lazy susan</span></p>
+        <h2 class="stack"><span class="zh">行程亮点</span><span class="en">Itinerary Highlights</span></h2>
+        <p><span>往下滑，转动餐桌转盘</span><span>Scroll to spin the carousel</span></p>
       </div>
       <div class="tableArea">
         <div class="s3d" id="s3d">
@@ -382,7 +415,6 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
           </div>
         </div>
       </div>
-      <div class="hint">继续滑动，每张卡片会停一停 · Scroll — it pauses at every card</div>
       <aside class="panel" id="panel" aria-live="polite">
         <h3 id="pZh"></h3>
         <h4 id="pEn"></h4>
@@ -395,6 +427,7 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
         </div>
       </aside>
     </div>
+
 
     <div id="flyer" aria-hidden="true">
       <div class="paperbg" id="flyerBg"></div>
@@ -409,10 +442,11 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
 <!-- ============ CTA ============ -->
 <section id="signup">
   <div class="ferryWrap ctaWrap">
-    <div class="ferry ctaCard">
+    <div class="ferry split ctaCard">
+      <div class="fL">
       <div class="fMain">
         <div class="fTop"><span class="fHead">登船证 · Boarding Pass</span><span class="fNo">Nº 090127</span></div>
-        <h2 class="stack"><span class="zh">一起去巴淡岛庆生吧！</span><span class="en">Celebrate 9 years of HaoFM with us in Batam</span></h2>
+        <div class="ctaHead"><h2 class="stack"><span class="zh">一起去巴淡岛庆生吧！</span><span class="en">Celebrate 9 years of HaoFM with us in Batam</span></h2><img class="ctaLogo" src="assets/haofm-9-logo.webp" alt="96.3好FM 9周年"></div>
         <dl class="fFields">
           <dt><span>出发日期</span><small>Date</small></dt><dd><span class="stamp">9 JAN 2027</span><span class="fSub">1月9日 · 星期六 Sat</span></dd>
           <dt><span>行程</span><small>Duration</small></dt><dd>2天1夜<span class="fSub">2 Days 1 Night</span></dd>
@@ -420,12 +454,17 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
         <a class="go" id="go" href="https://singatour.com/tour/96-3hao-fm-2d1n-batam/" target="_blank" rel="noopener">立即报名 <small>Sign Up Now</small> <span class="arr">→</span></a>
         <p class="note">点击后将前往新雅旅游网站查看完整行程、价格及报名。<br>You'll continue on the Singatour website for the full itinerary, price and booking.</p>
       </div>
-      <div class="fStub ctaStub"><img src="assets/haofm-9-logo.webp" alt="96.3好FM 9周年"><span class="x">×</span><span class="fLbl"><span>主办</span><small>Organised by</small></span><img src="assets/singatour-logo.webp" alt="新雅旅游 Singatour"></div>
-      <div class="fBand"><span class="route"><b>新加坡 至 巴淡岛</b><i>Singapore to Batam</i></span><svg class="fBoat" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 28 H114 L103 38 H15Z"/><path d="M24 28 V18 H86 L98 28"/><path d="M40 18 V10 H72 V18"/><path d="M30 23h5 M41 23h5 M52 23h5 M63 23h5 M74 23h5"/><path d="M56 10 V3 M50 5 h12"/><path d="M2 42 q6 -4 12 0 t12 0 t12 0 M84 42 q6 -4 12 0 t12 0 t12 0"/></svg></div>
+        <div class="fBand"><span class="route"><b>新加坡 至 巴淡岛</b><i>Singapore to Batam</i></span></div>
+      </div>
+      <div class="fR stubCard" id="ctaStub">
+        <div class="fStub"><span class="fLbl"><span>主办</span><small>Organised by</small></span><img src="assets/singatour-logo.webp" alt="新雅旅游 Singatour"></div>
+        <div class="fBand"><svg class="fBoat" viewBox="0 0 120 44" aria-hidden="true"><path d="M4 28 H114 L103 38 H15Z"/><path d="M24 28 V18 H86 L98 28"/><path d="M40 18 V10 H72 V18"/><path d="M30 23h5 M41 23h5 M52 23h5 M63 23h5 M74 23h5"/><path d="M56 10 V3 M50 5 h12"/><path d="M2 42 q6 -4 12 0 t12 0 t12 0 M84 42 q6 -4 12 0 t12 0 t12 0"/></svg></div>
+      </div>
     </div>
   </div>
 </section>
 <footer>96.3好FM 9周年 × 新雅旅游 Singatour</footer>
+<div id="outroCard" aria-hidden="true"></div>
 </main>
 
 <div id="grain" aria-hidden="true"></div>
@@ -453,7 +492,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  $('#bushHill').innerHTML=bush(860,1640,868,20)+bush(-20,260,872,14);}
 
 /* ---------- batik colouring (line art → regions → scroll fill) ---------- */
-const PAL=[['#f2b33d','黄 Yellow'],['#ee6142','珊瑚 Coral'],['#f29a9a','粉 Pink'],['#a3b86c','嫩绿 Sage'],['#5f8f4e','深绿 Green'],['#6c9fda','蓝 Blue']];
+const PAL=[['#f2b33d','黄 Yellow'],['#ee6142','珊瑚 Coral'],['#f29a9a','粉 Pink'],['#a9d6d7','浅青 Aqua'],['#009b9e','青绿 Teal'],['#1c68e6','蓝 Blue']];
 const G=PAL.length, PAPER=[251,242,226], INK=[34,48,94], N=720, P=N*N;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const fillCv=$('#bkFill'),lineCv=$('#bkLine'),fctx=fillCv.getContext('2d'),lctx=lineCv.getContext('2d');
@@ -564,18 +603,18 @@ const DECO=[
  `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#f2b33d"/><circle cx="80" cy="100" r="58" fill="#fbf2e2"/><text x="80" y="134" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="96" fill="#2f5fae">9</text><text x="80" y="198" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="19" fill="#22305e">周年 · YEARS</text></svg>`,
  `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#6c9fda"/><circle cx="118" cy="50" r="20" fill="#f2b33d"/><rect y="120" width="160" height="104" fill="#3f74c0"/><path d="M0 170 C40 160 80 185 160 168 V224 H0Z" fill="#a3b86c"/><path d="M30 120 h56 l-10 14 h-38z" fill="#fbf2e2"/><path d="M48 118 v-26 l20 24z" fill="#ee6142"/><path d="M20 146 q12 -6 24 0 M96 140 q12 -6 24 0" stroke="#fbf2e2" stroke-width="3" fill="none"/></svg>`,
  `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#ee6142"/><g fill="#fbf2e2" opacity=".9"><circle cx="40" cy="50" r="10"/><circle cx="120" cy="80" r="7"/><circle cx="60" cy="170" r="8"/><circle cx="130" cy="180" r="11"/></g><path d="M80 60 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#f2b33d" stroke="#22305e" stroke-width="3"/><text x="80" y="200" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="19" fill="#fbf2e2">HAPPY 9TH!</text></svg>`,
- `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#a3b86c"/><path d="M76 224 C76 170 80 120 88 80 L96 82 C90 120 88 170 92 224Z" fill="#d4673f"/><g fill="#5f8f4e"><path d="M92 80 C60 60 30 70 14 100 C40 80 66 78 92 86Z"/><path d="M92 80 C110 50 140 50 154 70 C130 66 110 72 94 86Z"/><path d="M92 78 C88 50 100 30 120 22 C106 40 100 60 96 82Z"/><path d="M92 82 C120 86 140 104 146 130 C126 108 108 98 92 90Z"/></g><text x="80" y="206" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="22" fill="#fbf2e2">BATAM</text></svg>`
 ];
-const ring=$('#ring'),RAD=300,cardEls=[];
+const ring=$('#ring'),RAD=300,cardEls=[],allCards=[];
 for(let s=0;s<8;s++){
   const c=document.createElement('div');c.className='card';
   c.style.transform=`rotateY(${s*45}deg) translateZ(${RAD}px)`;
   let face;
   if(s%2===0){const i=s/2,d=CARDS[i];
     face=`<div class="face"><div class="art">${ART[i]()}</div><div class="cap"><b>${d.cap[0]}</b><small>${d.cap[1]}</small></div></div>`;}
+  else if(s===7)face=`<div class="face tk"><div class="stubCard">${$('#ctaStub').innerHTML}</div></div>`;
   else face=`<div class="face deco">${DECO[(s-1)/2]}</div>`;
   c.innerHTML=face+`<div class="back"></div>`;
-  ring.appendChild(c); if(s%2===0)cardEls.push(c);
+  ring.appendChild(c); allCards.push(c); if(s%2===0)cardEls.push(c);
 }
 // table settings
 {const t=$('#table');let h='';const C=650;
@@ -587,6 +626,10 @@ for(let s=0;s<8;s++){
  t.innerHTML=h;}
 
 /* ---------- panel ---------- */
+const ticketCard=allCards[7];
+const TKW=120; // stub card width on the table (height stays 224)
+ticketCard.style.width=TKW+'px';ticketCard.style.left=-TKW/2+'px';
+$('#outroCard').innerHTML=`<div class="stubCard">${$('#ctaStub').innerHTML}</div>`;
 const dots=$('#dots');CARDS.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`卡片 ${i+1}`);b.onclick=()=>goCard(i);dots.appendChild(b);});
 let shown=-1;
 function showCard(i){if(i===shown)return;shown=i;const d=CARDS[i];
@@ -597,10 +640,10 @@ function showCard(i){if(i===shown)return;shown=i;const d=CARDS[i];
   $('#next').setAttribute('aria-label',i===3?'去报名 Go to sign up':'下一张 Next');
 }
 $('#prev').onclick=()=>goCard(Math.max(0,shown-1));
-$('#next').onclick=()=>shown>=3?$('#signup').scrollIntoView({behavior:'smooth'}):goCard(shown+1);
+$('#next').onclick=()=>shown>=3?$('#signup').scrollIntoView({behavior:reduce?'auto':'smooth'}):goCard(shown+1);
 
 /* ---------- timeline (units = vh) ---------- */
-const T={drawEnd:20,fillEnd:520,holdEnd:580,paperEnd:700,flyEnd:800,end:1400};
+const T={drawEnd:20,fillEnd:520,holdEnd:580,paperEnd:700,flyEnd:800,cardsEnd:1400,spinEnd:1450,end:1490};
 const HOLD=90,MOVE=80;
 const scrollToUnit=pos=>window.scrollTo({top:$('#journey').offsetTop+pos*innerHeight/100,behavior:reduce?'auto':'smooth'});
 function goCard(i){scrollToUnit(T.flyEnd+i*(HOLD+MOVE)+HOLD/2);}
@@ -614,20 +657,29 @@ function carouselF(u){ // u = units since flyEnd
 
 /* ---------- scale 3d stage ---------- */
 const s3d=$('#s3d');
+const signup=$('#signup'),ctaWrap=$('.ctaWrap'),outroCard=$('#outroCard'),ctaStub=$('#ctaStub'),stage=$('.stage');let fitK=1,isOpen=false,stW=190,stH=500;
+ctaWrap.classList.add('folded');
 function fit(){const a=s3d.parentElement.getBoundingClientRect();
-  const k=Math.min(a.width/820,a.height/600,1.15);s3d.style.setProperty('--k',k.toFixed(3));}
+  const k=Math.min(a.width/820,a.height/600,1.15);s3d.style.setProperty('--k',k.toFixed(3));
+  // shrink the boarding pass if the screen is too short for it
+  fitK=Math.min(1,innerHeight*.9/ctaWrap.offsetHeight,innerWidth*.94/ctaWrap.offsetWidth);ctaWrap.style.setProperty('--fit',fitK.toFixed(3));
+  // the table card is the same stub, laid out at the real stub's width and scaled down
+  stW=ctaStub.offsetWidth;stH=ctaStub.offsetHeight;
+  const tc=ticketCard.querySelector('.stubCard');
+  tc.style.width=stW+'px';tc.style.height=(stW*224/TKW)+'px';tc.style.transform=`scale(${(TKW/stW).toFixed(4)})`;}
+if(document.fonts)document.fonts.ready.then(()=>{fit();render();});
 
 /* ---------- main render ---------- */
 const palmL=$('#palmL'),palmR=$('#palmR'),batikLayer=$('#batikLayer'),batikBox=$('#batikBox'),batikHead=$('.batikHead'),dining=$('#dining'),
       flyer=$('#flyer'),flyerBg=$('#flyerBg'),flyerCap=$('#flyerCap'),panel=$('#panel'),journey=$('#journey');
-let lastSw=-2;
+let lastSw=-2,ctaDone=false;
 function render(){
   const vh=innerHeight/100, y=scrollY;
   // palms
   const pp=ease(clamp(y/(innerHeight*.9)));
   palmL.style.transform=`translateX(${lerp(-110,0,pp)}%)`;palmR.style.transform=`translateX(${lerp(110,0,pp)}%)`;
 
-  const u=clamp(-journey.getBoundingClientRect().top/vh,0,T.end);
+  const u=clamp(-journey.getBoundingClientRect().top/vh,0,T.end+100);
   // --- fill
   const f=clamp((u-T.drawEnd)/(T.fillEnd-T.drawEnd));
   paintBatik(f);
@@ -650,7 +702,7 @@ function render(){
   let rot;
   if(u<T.flyEnd) rot=lerp(-200,0,ease(clamp((u-T.holdEnd)/(T.flyEnd-T.holdEnd-30))));
   const cf=u>=T.flyEnd?carouselF(u-T.flyEnd):0;
-  if(u>=T.flyEnd) rot=-cf*90;
+  if(u>=T.flyEnd) rot=-cf*90-ease(clamp((u-T.cardsEnd)/(T.spinEnd-T.cardsEnd)))*405; // one last spin, stopping on the ferry-ticket card
   ring.style.transform=`rotateY(${rot.toFixed(2)}deg)`;
 
   // flyer
@@ -676,9 +728,48 @@ function render(){
 
   // panel
   if(landed){const i=Math.round(cf),fr=Math.abs(cf-i);showCard(i);
-    const o=clamp(1-fr*3.2);panel.style.opacity=o.toFixed(2);panel.classList.toggle('live',o>.5);
+    const o=clamp(1-fr*3.2)*(1-clamp((u-T.cardsEnd)/12));panel.style.opacity=o.toFixed(2);panel.classList.toggle('live',o>.5);
     cardEls.forEach((c,k)=>c.classList.toggle('on',k===i&&fr<.05));}
   else{panel.style.opacity=0;panel.classList.remove('live');cardEls.forEach(c=>c.classList.remove('on'));}
+
+  // --- outro: ticket card lifts off the table, hovers while the dinner scene scrolls away,
+  //     drops onto its spot in the sign-up section, then unfolds into the full ticket
+  if(u>T.spinEnd){
+    ticketCard.style.visibility='hidden';
+    const lift=ease(clamp((u-T.spinEnd)/(T.end-T.spinEnd)));
+    // #signup sits behind the pinned stage, so it is already in place underneath as the iris closes
+    const L=signup.getBoundingClientRect().top,drop=clamp(1-L/innerHeight),de=ease(drop);
+    // pose 0: on the table · pose 1: hovering mid-screen · pose 2: landed on the real stub
+    const hT=stW*224/TKW,f=ticketCard.querySelector('.face').getBoundingClientRect(),s0=f.width/stW;
+    const sC=Math.min(innerHeight*.5/hT,innerWidth*.3/stW),xC=(innerWidth-stW*sC)/2,yC=(innerHeight-hT*sC)/2-innerHeight*.04;
+    const R=ctaStub.getBoundingClientRect(),s2=R.width/stW;
+    let sc,x,yy,rr,h=hT;
+    if(drop<=0){sc=lerp(s0,sC,lift);x=lerp(f.left,xC,lift);yy=lerp(f.top,yC,lift)-Math.sin(Math.PI*lift)*innerHeight*.12;rr=lerp(0,-6,lift);}
+    else{sc=lerp(sC,s2,de);h=lerp(hT,stH,de);x=lerp(xC,R.left,de);yy=lerp(yC,R.top,de)-Math.sin(Math.PI*drop)*innerHeight*.05;rr=lerp(-6,0,de)+Math.sin(Math.PI*drop*2)*2;}
+    outroCard.style.width=stW+'px';outroCard.style.height=h.toFixed(1)+'px';
+    const hw=stW/2,hh=h/2;
+    outroCard.style.transform=`translate(${x.toFixed(1)}px,${yy.toFixed(1)}px) scale(${sc.toFixed(4)}) translate(${hw}px,${hh.toFixed(1)}px) rotate(${rr.toFixed(2)}deg) translate(${-hw}px,${-hh.toFixed(1)}px)`;
+    // the dinner scene closes in a circle around the stub
+    if(drop>0){const ie=ease(clamp(drop/.9)),D=dining.getBoundingClientRect(),cx=x+hw*sc-D.left,cy=yy+hh*sc-D.top,
+        maxR=Math.hypot(Math.max(cx,D.width-cx),Math.max(cy,D.height-cy));
+      dining.style.clipPath=`circle(${((1-ie)*maxR).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;
+      dining.style.visibility=ie<1?'visible':'hidden';}
+    stage.style.pointerEvents=drop>0?'none':'';
+    setOpen(drop>=.995);
+    outroCard.style.display=isOpen?'none':'block';
+  }else{outroCard.style.display='none';ticketCard.style.visibility='visible';stage.style.pointerEvents='';setOpen(false);}
+}
+// unfold the landed card into the full ticket (timed, so it plays even at the very bottom of the page)
+function setOpen(o){
+  if(o===isOpen)return;isOpen=o;
+  if(o){ // the real ticket replaces the landed stub, then its left panel swings out on the perforation
+    ctaWrap.style.visibility='visible';void ctaWrap.offsetWidth;
+    ctaWrap.classList.remove('folded');
+    if(!ctaDone){ctaDone=true;setTimeout(()=>burst(120,.45),reduce?0:900);}
+  }else{
+    const fl=ctaWrap.querySelector('.fL');fl.style.transition='none';
+    ctaWrap.classList.add('folded');ctaWrap.style.visibility='hidden';void fl.offsetWidth;fl.style.transition='';
+  }
 }
 let ticking=false;
 const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;render();});}};
@@ -699,8 +790,6 @@ function loop(){cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.cl
     cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.life*.1)));cx.restore();});
   raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,innerWidth,innerHeight),0);}
 setTimeout(()=>burst(140,.35),1300);
-let ctaDone=false;
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!ctaDone){ctaDone=true;burst(120,.5);}}),{threshold:.6}).observe($('.ctaCard'));
 $('#go').addEventListener('mouseenter',()=>burst(30,.75));
 })();
 </script>
