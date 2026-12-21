@@ -8,14 +8,17 @@
 <meta name="description" content="96.3好FM 9周年巴淡岛2天1夜之旅，1月9日出发，由新雅旅游 Singatour 主办。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/800.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap">
 <style>
 :root{
   /* risograph inks */
   --paper:#fbf2e2; --paper2:#f3e2c2; --sky:#6c9fda; --blue:#2f5fae; --ink:#22305e;
   --coral:#ee6142; --pink:#f29a9a; --sage:#a3b86c; --green:#5f8f4e; --mustard:#f2b33d;
   --red:#d6403a; --wine:#8e2b35;
-  --disp:"Fraunces","Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
-  --body:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Latin in Fraunces / body sans; every Chinese glyph falls through to Noto Sans SC */
+  --disp:"Fraunces","Noto Sans SC",sans-serif;
+  --body:"Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:auto}
@@ -67,7 +70,7 @@ main{position:relative;z-index:2}
 .heroText h1{font:800 clamp(26px,5vh,52px)/1.1 var(--disp);color:var(--red)}
 .heroText h1 .en{color:var(--blue)}
 .heroMeta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1.4vh}
-.chip{font:700 clamp(12px,1.6vh,15px)/1 var(--body);background:transparent;color:var(--ink);padding:.55em 1em;border:2px solid var(--ink);border-radius:99px;white-space:nowrap}
+.chip{font:700 clamp(12px,1.6vh,15px)/1 var(--body);color:var(--ink);padding:.3em .6em;white-space:nowrap}
 .chip b{color:var(--red);font-weight:800}
 .organiser{display:flex;flex-direction:column;align-items:center;gap:.6vh;margin-top:2.4vh;margin-bottom:4.5vh;animation:fadeUp .9s 1.3s both}
 .organiser span{font:700 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
@@ -104,9 +107,6 @@ main{position:relative;z-index:2}
 /* dining layer */
 .dining{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);background-color:var(--wine);
   background-image:radial-gradient(circle at 7px 7px,rgba(242,179,61,.2) 2.2px,transparent 2.8px);background-size:20px 20px}
-.lanterns{position:absolute;top:0;left:0;right:0;height:22vh;pointer-events:none}
-.lantern{position:absolute;top:0;transform-origin:50% 0;animation:swing 3.5s ease-in-out infinite alternate}
-@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .diningHead{position:absolute;top:6vh;left:0;right:0;text-align:center;color:var(--paper)}
 .diningHead h2{font:800 clamp(24px,4vh,42px)/1.1 var(--disp)}
 .diningHead h2 .en{color:var(--mustard)}
@@ -148,12 +148,8 @@ main{position:relative;z-index:2}
 .panel{position:absolute;right:4vw;top:50%;width:min(34vw,440px);transform:translateY(-42%);background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:26px 26px 22px;box-shadow:12px 12px 0 var(--mustard);opacity:0;pointer-events:none;color:var(--ink)}
 .panel.live{pointer-events:auto}
 .panel .step{font:700 12px/1 var(--body);letter-spacing:.2em;color:var(--red)}
-.panel .icon{width:84px;height:84px;float:right;margin:-4px -2px 8px 12px;border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--paper2)}
-.panel .icon svg,.panel .icon img{width:100%;height:100%;display:block;object-fit:cover}
 .panel h3{font:800 clamp(24px,3.4vh,36px)/1.12 var(--disp);margin-top:12px;color:var(--red)}
 .panel h4{font:600 clamp(15px,2vh,19px)/1.2 var(--disp);color:var(--blue);margin-top:4px}
-.panel .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.panel .chips span{font:700 12.5px/1 var(--body);background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:99px;padding:6px 10px}
 .panel p{font-size:clamp(14px,1.8vh,16px);line-height:1.6;margin-top:12px}
 .panel p.en{color:#4a5580;margin-top:6px}
 .panelNav{display:flex;align-items:center;gap:10px;margin-top:18px;clear:both}
@@ -167,9 +163,9 @@ main{position:relative;z-index:2}
 
 /* ---------- CTA ---------- */
 #signup{position:relative;min-height:100vh;display:grid;place-items:center;padding:12vh 6vw}
-.ctaCard{position:relative;width:min(640px,100%);text-align:center;padding:44px 34px 34px;border-radius:6px;box-shadow:14px 14px 0 var(--blue)}
-.ctaLogos{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:-100px}
-.ctaLogos img{height:120px;width:auto;filter:drop-shadow(5px 5px 0 rgba(34,48,94,.22))}
+.ctaCard{position:relative;width:min(640px,100%);text-align:center;padding:30px 34px 34px;border-radius:6px;box-shadow:14px 14px 0 var(--blue)}
+.ctaLogos{display:flex;align-items:center;justify-content:center;gap:18px}
+.ctaLogos img{height:110px;width:auto;max-width:42%;object-fit:contain;filter:drop-shadow(4px 4px 0 rgba(34,48,94,.18))}
 .ctaLogos .x{font:800 28px/1 var(--disp);color:var(--ink)}
 .ctaCard h2{font:800 clamp(30px,5vw,46px)/1.1 var(--disp);margin-top:18px;color:var(--red)}
 .ctaCard h2 .en{color:var(--blue)}
@@ -193,7 +189,6 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   .sw{width:32px;height:32px}.sw.done::after{left:11px;top:5px;width:7px;height:14px;border-width:3px}
   .tableArea{right:0;top:12vh;bottom:44vh}
   .panel{left:4vw;right:4vw;width:auto;top:auto;bottom:3vh;transform:none;padding:18px 20px 16px;box-shadow:8px 8px 0 var(--mustard)}
-  .panel .icon{width:60px;height:60px}
   .panel h3{margin-top:8px}
   .panel p{margin-top:8px;line-height:1.5}
   .panelNav{margin-top:10px}
@@ -201,7 +196,7 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   .diningHead{top:4vh}
   .palm{height:min(70vh,640px)}
   .palm.left{left:-22vw}.palm.right{right:-22vw}
-  .ctaLogos img{height:76px}.ctaLogos{margin-top:-80px;gap:10px}
+  .ctaLogos img{height:76px}.ctaLogos{gap:10px}
   .ctaCard{padding:36px 20px 26px;box-shadow:9px 9px 0 var(--blue)}
   .facts{grid-template-columns:1fr;gap:8px;margin:20px 0}
   .facts div{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:10px}
@@ -212,7 +207,7 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   .heroText h1{font-size:clamp(24px,7vw,34px)}
 }
 @media (prefers-reduced-motion:reduce){
-  .cloud,.wave,.boat,.fronds,.lantern,.topper img,.scrollCue i{animation:none!important}
+  .cloud,.wave,.boat,.fronds,.topper img,.scrollCue i{animation:none!important}
 }
 </style>
 </head>
@@ -232,9 +227,10 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   <circle cx="1250" cy="230" r="78" fill="#f2b33d" filter="url(#rough)"/>
   <!-- drifting cloud streaks -->
   <g fill="#fbf2e2">
-    <g class="cloud" style="animation-duration:140s;animation-delay:-40s"><path d="M0 150 C50 120 150 118 210 152 C150 138 70 140 0 150Z"/></g>
-    <g class="cloud" style="animation-duration:180s;animation-delay:-120s"><path d="M0 300 C30 282 90 280 130 300 C90 292 40 292 0 300Z"/></g>
-    <g class="cloud" style="animation-duration:160s;animation-delay:-10s"><path d="M0 90 C40 66 120 64 170 94 C120 82 60 82 0 90Z"/></g>
+    <g class="cloud" style="animation-duration:140s;animation-delay:-40s"><path transform="translate(0 160) scale(1.1)" d="M0 0 h170 c4 -20 -14 -34 -34 -28 c-6 -24 -40 -32 -58 -12 c-14 -14 -42 -8 -46 14 c-22 -4 -36 12 -32 26z"/></g>
+    <g class="cloud" style="animation-duration:180s;animation-delay:-120s"><path transform="translate(0 310) scale(.7)" d="M0 0 h170 c4 -20 -14 -34 -34 -28 c-6 -24 -40 -32 -58 -12 c-14 -14 -42 -8 -46 14 c-22 -4 -36 12 -32 26z"/></g>
+    <g class="cloud" style="animation-duration:160s;animation-delay:-10s"><path transform="translate(0 100) scale(-.85 .85)" d="M0 0 h170 c4 -20 -14 -34 -34 -28 c-6 -24 -40 -32 -58 -12 c-14 -14 -42 -8 -46 14 c-22 -4 -36 12 -32 26z"/></g>
+    <g class="cloud" style="animation-duration:200s;animation-delay:-75s"><path transform="translate(0 230) scale(.55)" d="M0 0 h170 c4 -20 -14 -34 -34 -28 c-6 -24 -40 -32 -58 -12 c-14 -14 -42 -8 -46 14 c-22 -4 -36 12 -32 26z"/></g>
   </g>
   <!-- big cream cloud bank -->
   <g filter="url(#rough)">
@@ -245,11 +241,11 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
   </g>
   <!-- sea -->
   <rect y="715" width="1600" height="285" fill="#3f74c0"/>
-  <g id="bushSea" fill="#ee6142" filter="url(#rough)"></g>
   <g class="boat"><path d="M0 768 h46 l-8 10 h-32z" fill="#fbf2e2"/><path d="M16 766 v-24 l18 22z" fill="#ee6142"/></g>
   <g fill="none" stroke="#fbf2e2" stroke-linecap="round" opacity=".8" stroke-width="4">
-    <path class="wave" d="M60 790 q30 -10 60 0 M420 805 q30 -10 60 0 M900 785 q30 -10 60 0 M1300 800 q30 -10 60 0"/>
-    <path class="wave w2" d="M200 825 q40 -12 80 0 M700 830 q40 -12 80 0 M1150 822 q40 -12 80 0"/>
+    <path class="wave" d="M20 745 q15 -9 30 0 t30 0 t30 0 t30 0 M560 752 q15 -9 30 0 t30 0 t30 0 M1040 742 q15 -9 30 0 t30 0 t30 0 t30 0 M1420 750 q15 -9 30 0 t30 0 t30 0"/>
+    <path class="wave" d="M60 790 q15 -9 30 0 t30 0 t30 0 t30 0 M420 805 q15 -9 30 0 t30 0 t30 0 M900 785 q15 -9 30 0 t30 0 t30 0 t30 0 M1300 800 q15 -9 30 0 t30 0 t30 0"/>
+    <path class="wave w2" d="M200 825 q20 -11 40 0 t40 0 t40 0 M700 830 q20 -11 40 0 t40 0 t40 0 t40 0 M1150 822 q20 -11 40 0 t40 0 t40 0"/>
   </g>
   <!-- foreground hill -->
   <g filter="url(#rough)">
@@ -344,9 +340,6 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
     </div>
 
     <div class="dining" id="dining">
-      <svg class="lanterns" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <g id="lanternDefs"></g>
-      </svg>
       <div class="diningHead">
         <h2 class="stack"><span class="zh">行程亮点</span><span class="en">Trip Highlights</span></h2>
         <p><span>转一转餐桌转盘</span><span>Spin the lazy susan</span></p>
@@ -365,10 +358,8 @@ footer{position:relative;text-align:center;padding:0 0 4vh;font:700 12px/1.5 var
       <div class="hint">继续滑动，每张卡片会停一停 · Scroll — it pauses at every card</div>
       <aside class="panel" id="panel" aria-live="polite">
         <div class="step" id="pStep">01 / 04</div>
-        <div class="icon" id="pIcon"></div>
         <h3 id="pZh"></h3>
         <h4 id="pEn"></h4>
-        <div class="chips" id="pChips"></div>
         <p id="pDescZh"></p>
         <p class="en" id="pDescEn"></p>
         <div class="panelNav">
@@ -428,17 +419,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const bush=(x0,x1,base,h)=>{let d=`M${x0} ${base}`,x=x0;
    while(x<x1){const w=16+rnd()*26,hh=h*(.55+rnd()*.6);d+=` q${(w/2).toFixed(1)} ${(-hh*2).toFixed(1)} ${w.toFixed(1)} 0`;x+=w;}
    return `<path d="${d} V${base+60} H${x0}Z"/>`;};
- $('#bushSea').innerHTML=bush(-20,430,735,16)+bush(1060,1640,738,18);
  $('#bushHill').innerHTML=bush(860,1640,868,20)+bush(-20,260,872,14);}
-
-/* ---------- lanterns ---------- */
-{const g=$('#lanternDefs');let h='';[[150,60],[420,110],[1180,110],[1450,60]].forEach(([x,len],i)=>{
- h+=`<g class="lantern" style="transform-origin:${x}px 0;animation-delay:${-i*.7}s"><line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="#f2b33d" stroke-width="2"/>
- <rect x="${x-14}" y="${len-4}" width="28" height="8" rx="2" fill="#f2b33d"/>
- <ellipse cx="${x}" cy="${len+40}" rx="44" ry="38" fill="#ee6142"/><ellipse cx="${x}" cy="${len+40}" rx="22" ry="38" fill="none" stroke="#c23631" stroke-width="3"/>
- <ellipse cx="${x-14}" cy="${len+28}" rx="10" ry="14" fill="#fbf2e2" opacity=".35"/>
- <rect x="${x-14}" y="${len+76}" width="28" height="8" rx="2" fill="#f2b33d"/><path d="M${x-6} ${len+84} v26 M${x} ${len+84} v30 M${x+6} ${len+84} v26" stroke="#f2b33d" stroke-width="3"/></g>`;});
- g.innerHTML=h;}
 
 /* ---------- batik colouring (line art → regions → scroll fill) ---------- */
 const PAL=[['#f2b33d','黄 Yellow'],['#ee6142','珊瑚 Coral'],['#f29a9a','粉 Pink'],['#a3b86c','嫩绿 Sage'],['#5f8f4e','深绿 Green'],['#6c9fda','蓝 Blue']];
@@ -550,10 +531,10 @@ const ART=[
  ()=>`<img src="assets/lucky-draw.jpg" alt="">`
 ];
 const DECO=[
- `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#f2b33d"/><circle cx="80" cy="100" r="58" fill="#fbf2e2"/><text x="80" y="134" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="96" fill="#2f5fae">9</text><text x="80" y="198" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="19" fill="#22305e">周年 · YEARS</text></svg>`,
+ `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#f2b33d"/><circle cx="80" cy="100" r="58" fill="#fbf2e2"/><text x="80" y="134" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="96" fill="#2f5fae">9</text><text x="80" y="198" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="19" fill="#22305e">周年 · YEARS</text></svg>`,
  `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#6c9fda"/><circle cx="118" cy="50" r="20" fill="#f2b33d"/><rect y="120" width="160" height="104" fill="#3f74c0"/><path d="M0 170 C40 160 80 185 160 168 V224 H0Z" fill="#a3b86c"/><path d="M30 120 h56 l-10 14 h-38z" fill="#fbf2e2"/><path d="M48 118 v-26 l20 24z" fill="#ee6142"/><path d="M20 146 q12 -6 24 0 M96 140 q12 -6 24 0" stroke="#fbf2e2" stroke-width="3" fill="none"/></svg>`,
- `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#ee6142"/><g fill="#fbf2e2" opacity=".9"><circle cx="40" cy="50" r="10"/><circle cx="120" cy="80" r="7"/><circle cx="60" cy="170" r="8"/><circle cx="130" cy="180" r="11"/></g><path d="M80 60 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#f2b33d" stroke="#22305e" stroke-width="3"/><text x="80" y="200" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="19" fill="#fbf2e2">HAPPY 9TH!</text></svg>`,
- `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#a3b86c"/><path d="M76 224 C76 170 80 120 88 80 L96 82 C90 120 88 170 92 224Z" fill="#d4673f"/><g fill="#5f8f4e"><path d="M92 80 C60 60 30 70 14 100 C40 80 66 78 92 86Z"/><path d="M92 80 C110 50 140 50 154 70 C130 66 110 72 94 86Z"/><path d="M92 78 C88 50 100 30 120 22 C106 40 100 60 96 82Z"/><path d="M92 82 C120 86 140 104 146 130 C126 108 108 98 92 90Z"/></g><text x="80" y="206" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="22" fill="#fbf2e2">BATAM</text></svg>`
+ `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#ee6142"/><g fill="#fbf2e2" opacity=".9"><circle cx="40" cy="50" r="10"/><circle cx="120" cy="80" r="7"/><circle cx="60" cy="170" r="8"/><circle cx="130" cy="180" r="11"/></g><path d="M80 60 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#f2b33d" stroke="#22305e" stroke-width="3"/><text x="80" y="200" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="19" fill="#fbf2e2">HAPPY 9TH!</text></svg>`,
+ `<svg viewBox="0 0 160 224"><rect width="160" height="224" fill="#a3b86c"/><path d="M76 224 C76 170 80 120 88 80 L96 82 C90 120 88 170 92 224Z" fill="#d4673f"/><g fill="#5f8f4e"><path d="M92 80 C60 60 30 70 14 100 C40 80 66 78 92 86Z"/><path d="M92 80 C110 50 140 50 154 70 C130 66 110 72 94 86Z"/><path d="M92 78 C88 50 100 30 120 22 C106 40 100 60 96 82Z"/><path d="M92 82 C120 86 140 104 146 130 C126 108 108 98 92 90Z"/></g><text x="80" y="206" text-anchor="middle" font-family="Fraunces,'Noto Sans SC',sans-serif" font-weight="800" font-size="22" fill="#fbf2e2">BATAM</text></svg>`
 ];
 const ring=$('#ring'),RAD=300,cardEls=[];
 for(let s=0;s<8;s++){
@@ -580,8 +561,6 @@ const dots=$('#dots');CARDS.forEach((_,i)=>{const b=document.createElement('butt
 let shown=-1;
 function showCard(i){if(i===shown)return;shown=i;const d=CARDS[i];
   $('#pStep').textContent=`0${i+1} / 04`;$('#pZh').textContent=d.zh;$('#pEn').textContent=d.en;
-  $('#pIcon').innerHTML=ART[i]();
-  $('#pChips').innerHTML=d.chips.map(c=>`<span>${c}</span>`).join('');
   $('#pDescZh').textContent=d.dzh;$('#pDescEn').textContent=d.den;
   [...dots.children].forEach((b,k)=>b.classList.toggle('on',k===i));
   $('#prev').disabled=i===0;$('#next').disabled=false;$('#next').textContent=i===3?'✓':'›';
@@ -591,7 +570,7 @@ $('#prev').onclick=()=>goCard(Math.max(0,shown-1));
 $('#next').onclick=()=>shown>=3?$('#signup').scrollIntoView({behavior:'smooth'}):goCard(shown+1);
 
 /* ---------- timeline (units = vh) ---------- */
-const T={drawEnd:80,fillEnd:520,holdEnd:580,paperEnd:700,flyEnd:800,end:1400};
+const T={drawEnd:20,fillEnd:520,holdEnd:580,paperEnd:700,flyEnd:800,end:1400};
 const HOLD=90,MOVE=80;
 const scrollToUnit=pos=>window.scrollTo({top:$('#journey').offsetTop+pos*innerHeight/100,behavior:reduce?'auto':'smooth'});
 function goCard(i){scrollToUnit(T.flyEnd+i*(HOLD+MOVE)+HOLD/2);}
@@ -611,7 +590,7 @@ function fit(){const a=s3d.parentElement.getBoundingClientRect();
 /* ---------- main render ---------- */
 const palmL=$('#palmL'),palmR=$('#palmR'),batikLayer=$('#batikLayer'),batikBox=$('#batikBox'),batikHead=$('.batikHead'),dining=$('#dining'),
       flyer=$('#flyer'),flyerBg=$('#flyerBg'),flyerCap=$('#flyerCap'),panel=$('#panel'),journey=$('#journey');
-let lastSw=-2,lastMask='';
+let lastSw=-2;
 function render(){
   const vh=innerHeight/100, y=scrollY;
   // palms
@@ -619,10 +598,6 @@ function render(){
   palmL.style.transform=`translateX(${lerp(-110,0,pp)}%)`;palmR.style.transform=`translateX(${lerp(110,0,pp)}%)`;
 
   const u=clamp(-journey.getBoundingClientRect().top/vh,0,T.end);
-  // --- ink lines print in from the centre
-  const d=clamp(u/T.drawEnd);
-  const r=lerp(-12,82,d),mask=d>=1?'none':`radial-gradient(circle at 50% 50%,#000 ${r.toFixed(1)}%,transparent ${(r+12).toFixed(1)}%)`;
-  if(mask!==lastMask){lineCv.style.webkitMaskImage=lineCv.style.maskImage=mask;lastMask=mask;}
   // --- fill
   const f=clamp((u-T.drawEnd)/(T.fillEnd-T.drawEnd));
   paintBatik(f);
@@ -637,7 +612,7 @@ function render(){
   const reveal=ease(clamp((u-T.holdEnd-20)/(T.paperEnd-T.holdEnd-20)));
   dining.style.clipPath=`circle(${(reveal*150).toFixed(2)}% at 50% 50%)`;
   dining.style.visibility=reveal>0?'visible':'hidden';
-  const headFade=1-clamp(pe*3),palO=Math.min(headFade,clamp(d*2));
+  const headFade=1-clamp(pe*3),palO=headFade;
   batikHead.style.opacity=headFade.toFixed(2);
   pal.style.opacity=palO.toFixed(2);pal.style.pointerEvents=palO>.3?'auto':'none';
   // ring spin to receive card
